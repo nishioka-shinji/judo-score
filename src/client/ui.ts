@@ -1,5 +1,5 @@
 import { type Mark, type WinKind, isWinMark } from "./domain";
-import { LEAGUE_PATH, PLAYERS_PATH, TEAM_PATH } from "./route";
+import { LEAGUE_PATH, PLAYERS_PATH, TEAMS_PATH, TEAM_PATH } from "./route";
 
 export const LOCAL_NOTE = "試合の結果は、いま使っているスマホの中にだけ保存されます。LINEから開いたときと、SafariやChromeで開いたときでは、保存先が別々です。いつも同じ開き方で使ってください。ほかの人のスマホとは共有されません。";
 export const NO_STORAGE_NOTE =
@@ -27,6 +27,7 @@ const MODES = [
   { key: "league", href: LEAGUE_PATH, label: "個人総当たり戦" },
   { key: "team", href: TEAM_PATH, label: "団体戦" },
   { key: "players", href: PLAYERS_PATH, label: "選手登録" },
+  { key: "teams", href: TEAMS_PATH, label: "チーム登録" },
 ] as const;
 
 export const modeTabs = (current: (typeof MODES)[number]["key"]): string =>

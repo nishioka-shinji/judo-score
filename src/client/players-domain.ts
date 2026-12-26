@@ -44,14 +44,15 @@ export function renamePlayer(roster: Roster, id: string, value: string): NameChe
   return r;
 }
 
-export function movePlayer(roster: Roster, id: string, delta: -1 | 1): boolean {
-  const i = roster.players.findIndex((p) => p.id === id);
+export function moveById<T extends { id: string }>(list: T[], id: string, delta: -1 | 1): boolean {
+  const i = list.findIndex((p) => p.id === id);
   const j = i + delta;
-  if (i < 0 || j < 0 || j >= roster.players.length) return false;
-  const list = roster.players;
+  if (i < 0 || j < 0 || j >= list.length) return false;
   [list[i], list[j]] = [list[j]!, list[i]!];
   return true;
 }
+
+export const movePlayer = (roster: Roster, id: string, delta: -1 | 1): boolean => moveById(roster.players, id, delta);
 
 export type NameOrder = "asc" | "desc";
 
