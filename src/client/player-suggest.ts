@@ -6,6 +6,7 @@ export interface SuggestHost {
   match(el: EventTarget | null): el is SuggestField;
   key(el: SuggestField): string;
   candidates(el: SuggestField, query: string): string[];
+  picked?(el: SuggestField, name: string): void;
 }
 
 export interface SuggestSnap {
@@ -110,6 +111,12 @@ export function attachSuggest(root: HTMLElement, host: SuggestHost): Suggest {
   const pick = (name: string): void => {
     const el = field;
     if (!el) return;
+    if (host.picked) {
+      hide();
+      typed = false;
+      host.picked(el, name);
+      return;
+    }
     picking = true;
     el.value = name;
     el.dispatchEvent(new Event("input", { bubbles: true }));

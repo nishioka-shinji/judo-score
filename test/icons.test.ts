@@ -4,6 +4,7 @@ import manifestText from "../public/manifest.webmanifest?raw";
 import league from "../public/league.html?raw";
 import team from "../public/team.html?raw";
 import players from "../public/players.html?raw";
+import teams from "../public/teams.html?raw";
 import feedback from "../public/feedback.html?raw";
 import notFound from "../public/404.html?raw";
 import faviconIco from "../public/favicon.ico?url";
@@ -62,6 +63,7 @@ describe("icon links in HTML", () => {
     ["league.html", league],
     ["team.html", team],
     ["players.html", players],
+    ["teams.html", teams],
     ["feedback.html", feedback],
     ["404.html", notFound],
   ])("%s links the favicon, apple-touch-icon and manifest", (_, html) => {
